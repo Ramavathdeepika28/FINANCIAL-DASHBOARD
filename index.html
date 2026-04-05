@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Finio — Finance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">◈</span>
+    <span class="logo-text">Finio</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </a>
+    <a href="#" class="nav-item" data-section="transactions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg>
+      Transactions
+    </a>
+    <a href="#" class="nav-item" data-section="insights">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 20h20M6 20V10l6-7 6 7v10"/></svg>
+      Insights
+    </a>
+    <a href="#" class="nav-item" data-section="budget">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Budget Goals
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <!-- Theme Toggle -->
+    <div class="theme-switcher">
+      <span class="theme-label">Theme</span>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode">
+        <span class="theme-icon theme-icon--dark">🌙</span>
+        <span class="theme-icon theme-icon--light">☀️</span>
+        <span class="theme-knob"></span>
+      </button>
+    </div>
+    <div class="role-switcher">
+      <label class="role-label">Role</label>
+      <div class="role-toggle">
+        <button class="role-btn active" data-role="admin">Admin</button>
+        <button class="role-btn" data-role="viewer">Viewer</button>
+      </div>
+    </div>
+    <div class="user-profile">
+      <div class="avatar">AK</div>
+      <div class="user-info">
+        <span class="user-name">Alex Kumar</span>
+        <span class="user-role" id="role-display">Administrator</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="mobile-logo">◈ Finio</span>
+  <div class="mobile-actions">
+    <button class="mobile-theme-btn" id="mobile-theme-toggle" title="Toggle theme">🌙</button>
+    <div class="mobile-role-badge" id="mobile-role-badge">Admin</div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- DASHBOARD SECTION -->
+  <section class="section active" id="section-dashboard">
+    <div class="page-header">
+      <div>
+        <p class="page-subtitle">Good morning</p>
+        <h1 class="page-title">Financial Overview</h1>
+      </div>
+      <div class="header-actions">
+        <select class="period-select" id="period-select">
+          <option value="month">This Month</option>
+          <option value="quarter">This Quarter</option>
+          <option value="year">This Year</option>
+        </select>
+        <button class="btn-export admin-only" id="export-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="cards-grid">
+      <div class="card card--balance">
+        <div class="card-label">Total Balance</div>
+        <div class="card-value" id="total-balance">$24,580.00</div>
+        <div class="card-trend positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          +8.2% from last month
+        </div>
+        <div class="card-bg-icon">◈</div>
+      </div>
+      <div class="card card--income">
+        <div class="card-label">Total Income</div>
+        <div class="card-value" id="total-income">$8,450.00</div>
+        <div class="card-trend positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          +3.1% vs prior period
+        </div>
+        <div class="card-bg-icon">↑</div>
+      </div>
+      <div class="card card--expense">
+        <div class="card-label">Total Expenses</div>
+        <div class="card-value" id="total-expense">$3,920.00</div>
+        <div class="card-trend negative">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          +12.4% vs prior period
+        </div>
+        <div class="card-bg-icon">↓</div>
+      </div>
+      <div class="card card--savings">
+        <div class="card-label">Savings Rate</div>
+        <div class="card-value" id="savings-rate">53.6%</div>
+        <div class="card-trend positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          Above your 45% goal
+        </div>
+        <div class="card-bg-icon">%</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <div class="chart-card chart-card--wide">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Balance Trend</h3>
+            <p class="chart-subtitle">6-month overview</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#C9A84C"></span>Balance</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#4ECDC4"></span>Income</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#E8867A"></span>Expenses</span>
+          </div>
+        </div>
+        <div class="chart-area" id="trend-chart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Spending Breakdown</h3>
+            <p class="chart-subtitle">By category</p>
+          </div>
+        </div>
+        <div class="donut-chart-area" id="donut-chart">
+          <svg viewBox="0 0 200 200" class="donut-svg" id="donut-svg"></svg>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Net Worth Tracker -->
+    <div class="chart-card" style="margin-bottom:24px">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Net Worth Tracker</h3>
+          <p class="chart-subtitle">Cumulative balance over time</p>
+        </div>
+        <div class="networth-badge" id="networth-badge">
+          <span class="networth-label">Current Net Worth</span>
+          <span class="networth-value" id="networth-value">—</span>
+        </div>
+      </div>
+      <div class="chart-area" id="networth-chart"></div>
+    </div>
+
+    <!-- Recent Transactions Mini -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Recent Transactions</h3>
+          <p class="chart-subtitle">Last 5 entries</p>
+        </div>
+        <button class="btn-link" data-section="transactions">View All →</button>
+      </div>
+      <div class="mini-tx-list" id="mini-tx-list"></div>
+    </div>
+  </section>
+
+  <!-- TRANSACTIONS SECTION -->
+  <section class="section" id="section-transactions">
+    <div class="page-header">
+      <div>
+        <p class="page-subtitle">Manage & explore</p>
+        <h1 class="page-title">Transactions</h1>
+      </div>
+      <button class="btn-primary admin-only" id="add-tx-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Transaction
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Search transactions…">
+      </div>
+      <select class="filter-select" id="filter-type">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select class="filter-select" id="filter-category">
+        <option value="all">All Categories</option>
+      </select>
+      <select class="filter-select" id="sort-by">
+        <option value="date-desc">Newest First</option>
+        <option value="date-asc">Oldest First</option>
+        <option value="amount-desc">Highest Amount</option>
+        <option value="amount-asc">Lowest Amount</option>
+      </select>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="tx-stats-strip" id="tx-stats-strip"></div>
+
+    <div class="tx-table-wrap">
+      <table class="tx-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th class="amount-col">Amount</th>
+            <th class="admin-only actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tx-tbody"></tbody>
+      </table>
+      <div class="empty-state" id="tx-empty" style="display:none;">
+        <div class="empty-icon">◎</div>
+        <p>No transactions found</p>
+        <span>Try adjusting your filters</span>
+      </div>
+    </div>
+    <div class="tx-footer">
+      <span id="tx-count">Showing 0 transactions</span>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS SECTION -->
+  <section class="section" id="section-insights">
+    <div class="page-header">
+      <div>
+        <p class="page-subtitle">Data driven</p>
+        <h1 class="page-title">Insights</h1>
+      </div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-card insight-card--highlight">
+        <div class="insight-icon">🔥</div>
+        <div class="insight-body">
+          <div class="insight-label">Highest Spending Category</div>
+          <div class="insight-value" id="top-category">Housing</div>
+          <div class="insight-detail" id="top-category-pct">42% of total expenses</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">📈</div>
+        <div class="insight-body">
+          <div class="insight-label">Best Income Month</div>
+          <div class="insight-value" id="best-income-month">March</div>
+          <div class="insight-detail" id="best-income-amt">$9,200 total income</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">📉</div>
+        <div class="insight-body">
+          <div class="insight-label">Highest Expense Month</div>
+          <div class="insight-value" id="worst-expense-month">February</div>
+          <div class="insight-detail" id="worst-expense-amt">$4,800 total expenses</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">💡</div>
+        <div class="insight-body">
+          <div class="insight-label">Avg Monthly Savings</div>
+          <div class="insight-value" id="avg-savings">$3,840</div>
+          <div class="insight-detail">Based on last 6 months</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Comparison -->
+    <div class="chart-card" style="margin-top:24px">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Monthly Income vs Expenses</h3>
+          <p class="chart-subtitle">Side-by-side comparison</p>
+        </div>
+      </div>
+      <div class="bar-chart-area" id="bar-chart"></div>
+    </div>
+
+    <!-- Category Breakdown Table -->
+    <div class="chart-card" style="margin-top:24px">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Category Analysis</h3>
+          <p class="chart-subtitle">Spending by category this period</p>
+        </div>
+      </div>
+      <div class="category-table-wrap" id="category-table"></div>
+    </div>
+  </section>
+
+  <!-- BUDGET GOALS SECTION -->
+  <section class="section" id="section-budget">
+    <div class="page-header">
+      <div>
+        <p class="page-subtitle">Stay on track</p>
+        <h1 class="page-title">Budget Goals</h1>
+      </div>
+      <button class="btn-primary admin-only" id="add-goal-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Goal
+      </button>
+    </div>
+    <div class="budget-goals-grid" id="budget-goals-grid"></div>
+  </section>
+
+</main>
+
+<!-- Add/Edit Transaction Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title">Add Transaction</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>Description</label>
+        <input type="text" class="form-input" id="form-desc" placeholder="e.g. Salary, Netflix…">
+      </div>
+      <div class="form-row form-row--half">
+        <div>
+          <label>Amount ($)</label>
+          <input type="number" class="form-input" id="form-amount" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div>
+          <label>Type</label>
+          <select class="form-input" id="form-type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row form-row--half">
+        <div>
+          <label>Category</label>
+          <select class="form-input" id="form-category">
+            <option value="Salary">Salary</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Investment">Investment</option>
+            <option value="Housing">Housing</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" class="form-input" id="form-date">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="modal-cancel">Cancel</button>
+      <button class="btn-primary" id="modal-save">Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+<!-- Budget Goal Modal -->
+<div class="modal-overlay" id="goal-modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="goal-modal-title">Add Budget Goal</h3>
+      <button class="modal-close" id="goal-modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>Category</label>
+        <select class="form-input" id="goal-category">
+          <option value="Housing">Housing</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Monthly Budget Limit ($)</label>
+        <input type="number" class="form-input" id="goal-amount" placeholder="e.g. 500" min="1" step="1">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="goal-modal-cancel">Cancel</button>
+      <button class="btn-primary" id="goal-modal-save">Save Goal</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
